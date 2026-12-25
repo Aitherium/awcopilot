@@ -4,7 +4,7 @@
 blank_issues_enabled: false
 contact_links:
   - name: Report a vulnerability
-    url: https://github.com/Aitherium/AitherConnect/security/advisories/new
+    url: https://github.com/Aitherium/awcopilot/security/advisories/new
     about: Private to the maintainers. Never open a public issue for a security problem.
   - name: Security policy
     url: https://github.com/Aitherium/.github/blob/main/SECURITY.md

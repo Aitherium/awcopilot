@@ -7,7 +7,7 @@ Your agent cannot see the page you are looking at, so you paste it in by hand.
 ## Install
 
 ```
-https://chromewebstore.google.com/detail/awconnect/peeojgjhjficedkncdejbfnacooodbak
+https://chromewebstore.google.com/detail/awcopilot/peeojgjhjficedkncdejbfnacooodbak
 ```
 
 ## Use it in 30 seconds
