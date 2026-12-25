@@ -50,6 +50,9 @@
         "default": "Alt+O"
       },
       "description": "Show AitherOS on this page (again: switch between using the OS and the page)"
+    },
+    "toggle-voice": {
+      "description": "Start or stop two-way voice in awcopilot (Alt+V inside panel; bind globally in chrome://extensions/shortcuts)"
     }
   },
   "omnibox": {
