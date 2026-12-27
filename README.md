@@ -2,7 +2,7 @@
 
 <!-- aither-header:start GENERATED from the ecosystem registry. Edits here are overwritten; change the registry instead. -->
 
-[Source](https://github.com/Aitherium/awcopilot)  ·  [Chrome Web Store](https://chromewebstore.google.com/detail/awcopilot/peeojgjhjficedkncdejbfnacooodbak)  ·  [The Aither World](https://aitherium.github.io/)
+[Source](https://github.com/Aitherium/awcopilot)  ·  `https://chromewebstore.google.com/detail/awconnect/peeojgjhjficedkncdejbfnacooodbak`  ·  [The Aither World](https://aitherium.github.io/)
 
 > **The Aither World** is an operating system for agents — a Linux you can hand to one, the runtimes it works in, and the tools it works with. [awnix](https://github.com/Aitherium/awnix) is the Linux underneath it; **awcopilot** is one of its 90 bricks — each installs on its own, runs offline, and needs no account. 7 more are in development and 4 are planned.
 >
@@ -10,81 +10,44 @@
 
 <!-- aither-header:end -->
 
-**Install from the [Chrome Web Store](https://chromewebstore.google.com/detail/awcopilot/peeojgjhjficedkncdejbfnacooodbak)** (`peeojgjhjficedkncdejbfnacooodbak`).
+**Install from the Chrome Web Store:
+https://chromewebstore.google.com/detail/awconnect/peeojgjhjficedkncdejbfnacooodbak**
 
-awcopilot (formerly AitherConnect / awconnect) is the [Aitherium](https://aitherium.com) Manifest V3 browser extension: chat with
-your workspace agents or your local `awdk` daemon with the current page as context,
+awcopilot (formerly AitherConnect / awconnect) is the [Aitherium](https://aitherium.com) browser extension: chat with
+your workspace agents or your local awdk daemon with the current page as context,
 and open the Living OS overlay over any tab.
 
-The Chrome Web Store build updates itself automatically. Everything below is for people who want to inspect,
-verify, or load the exact extension build that ships.
-
-## Browser Support Matrix
-
-`awcopilot` uses the Chromium Manifest V3 `sidePanel` API (`minimum_chrome_version: 116`):
-
-| Browser | Status | Install Method |
-| --- | --- | --- |
-| **Google Chrome (116+)** | Supported | [Chrome Web Store](https://chromewebstore.google.com/detail/awcopilot/peeojgjhjficedkncdejbfnacooodbak) or Load Unpacked (`dist/`) |
-| **Microsoft Edge (116+)** | Supported | Chrome Web Store (enable extensions from other stores) or Load Unpacked (`edge://extensions`) |
-| **Brave / Arc / Chromium (116+)** | Supported | Chrome Web Store or Load Unpacked (`dist/`) |
-| **Mozilla Firefox** | Not published | Not on Firefox Add-ons (AMO); Chromium MV3 `sidePanel` API required |
+The store build updates itself. Everything below is for people who want to read
+or run the exact code that ships.
 
 ## What is in this repository
 
-- `dist/` — the built extension (Manifest V3, `v5.2.3`), matching the Chrome Web Store package. It retains the pinned manifest `key`, so loading `dist/` unpacked yields the deterministic extension ID `hlmfknhcfhjjngckfpacgleffckpmphe` trusted by `awdesk` and the local `awdk` daemon.
-- `docs/` — the project page (`https://aitherium.github.io/awcopilot/`) and machine-readable `aither-manifest.json`.
-- `tests/` — repository validation suite checking MV3 manifest integrity, deterministic pinned-key ID, native host contract, and zero owner-infrastructure leaks.
-- `LICENSE` — `MIT + NO CLAUDE License (MITNC-1.0)`.
+- `dist/` — the built extension (Manifest V3), exactly what the store package is
+  made from. It keeps the manifest `key`, so loading it unpacked gives the same
+  extension id awdesk and the local daemon trust for an unpacked install.
+- `docs/` — the project page and its machine-readable manifest.
+- `LICENSE`.
 
 ### Load the built extension unpacked (developers)
 
-1. Clone this repository (`git clone https://github.com/Aitherium/awcopilot.git`) or download and verify an unpacked zip from [GitHub Releases](https://github.com/Aitherium/awcopilot/releases).
-2. Open `chrome://extensions` (or `edge://extensions`).
-3. Turn on **Developer mode**.
-4. Click **Load unpacked** and select the `dist/` folder.
+1. Open `chrome://extensions` (or `edge://extensions`).
+2. Turn on Developer mode.
+3. Click **Load unpacked** and pick the `dist/` folder.
 
-Use the Chrome Web Store install for everyday use; an unpacked copy does not auto-update.
+Use the Web Store install for everyday use; an unpacked copy does not update.
 
-## Offline & Local Daemon Setup (No Account Required)
+## Where the source lives
 
-`awcopilot` runs 100% locally with no Aitherium cloud account:
+This repository is a mirror. The extension is developed in the Aitherium
+monorepo, built on top of the shared `awkit` UI kit, and the built output is
+published here by an automated sync. Hand edits made here are overwritten on the
+next sync.
 
-1. **Direct BYOK / Local Models (zero daemon required):** Open the extension **Options** page (`options.html`) and configure:
-   - Your own BYOK API key (OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek), **or**
-   - Local **Ollama** (`http://127.0.0.1:11434`), **LM Studio** (`http://127.0.0.1:1234`), or **on-device WebGPU** inference.
-2. **Local `awdk` Daemon & Native Messaging Bridge:**
-   ```bash
-   pip install awdk
-   adk harness ensure                                    # starts local loopback harness
-   adk awconnect native-host --install-manifest          # installs com.aitherium.awconnect host manifest
-   adk awconnect pair pending                            # view pending browser pairing code
-   adk awconnect pair approve <code>                     # approve local pairing with awcopilot
-   ```
+Store packages are built and uploaded to the Chrome Web Store from the same
+monorepo's release lane; this mirror only syncs and does not create releases of
+its own.
 
-## Local Loopback Ports & Native Host Contract
-
-All local connections bind strictly to loopback (`127.0.0.1`, never wildcard network interfaces):
-
-| Component | Loopback Endpoint / Identifier | Role |
-| --- | --- | --- |
-| **`awdk` Harness Daemon (Linux / WSL2)** | `http://127.0.0.1:8362` | Local agent harness & browser context bus |
-| **`awdk` Harness Daemon (Windows)** | `http://127.0.0.1:8363` | Local agent harness on Windows |
-| **AitherDesk Bridge (`aitheros-ui`)** | `http://127.0.0.1:47931` | Local desktop bridge & session integration |
-| **AitherRouter (`awrouter`)** | `http://127.0.0.1:8150` | Local OpenAI-compatible model router |
-| **Native Messaging Host** | `com.aitherium.awconnect` | Chromium native messaging host (`adk awconnect native-host --install-manifest`) |
-| **Trusted Chrome Web Store Extension ID** | `peeojgjhjficedkncdejbfnacooodbak` | Store-signed install |
-| **Trusted Unpacked Extension ID** | `hlmfknhcfhjjngckfpacgleffckpmphe` | Derived from `dist/manifest.json` pinned RSA `key` |
-
-## Releases & Where the Source Lives
-
-This repository is the public distribution mirror of the extension built from the Aitherium monorepo (`AitherOS/apps/awconnect-next`, built on `awkit`). Automated sync updates `dist/` on `main`, and tagged releases (such as [`v5.2.3`](https://github.com/Aitherium/awcopilot/releases/tag/v5.2.3)) publish verifiable zip archives (`aither-connect-public-v5.2.3.zip`, `aither-connect-unpacked-v5.2.3.zip`) alongside `.sha256` checksums on GitHub Releases. Note that compiled `dist/` assets are generated upstream; report extension runtime bugs via [GitHub Issues](https://github.com/Aitherium/awcopilot/issues).
-
-The legacy v3 extension that previously lived under `AitherConnect` is retired.
-
-## License
-
-Licensed under the **MIT + NO CLAUDE License (`MITNC-1.0`, `SPDX-License-Identifier: LicenseRef-MITNC-1.0`)** — a source-available license. See [`LICENSE`](LICENSE) for full terms.
+The v3 extension that used to live here is retired.
 
 <!-- aither-ecosystem:start GENERATED from the ecosystem registry. Edits here are overwritten; change the registry instead. -->
 
@@ -271,5 +234,6 @@ Every repository here is public. Each publishes an `aither-manifest.json` beside
 **Built on** [REA (Reverse Engineer Anything)](https://github.com/morluto/rea) · [llama.cpp](https://github.com/ggml-org/llama.cpp) · [vLLM](https://github.com/vllm-project/vllm) · [ComfyUI](https://github.com/comfyanonymous/ComfyUI) · [CentOS Stream](https://www.centos.org/centos-stream/) · [Podman](https://github.com/containers/podman) · [Docker](https://github.com/moby/moby) · [LanceDB](https://github.com/lancedb/lancedb) · [WireGuard](https://www.wireguard.com/) · [FFmpeg](https://ffmpeg.org/) · [Blender + Rigify](https://www.blender.org/) · [headroom](https://github.com/headroomlabs-ai/headroom) · [SANA](https://github.com/NVlabs/Sana) · [Hunyuan3D](https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1) · [repowise](https://github.com/repowise-dev/repowise) · [Playwright](https://github.com/microsoft/playwright) · [Chromium](https://www.chromium.org/) · [Next.js](https://github.com/vercel/next.js) · [React](https://github.com/facebook/react) · [PhotoCraft](https://github.com/storytold/photocraft) · [Discourse](https://github.com/discourse/discourse).
 
 <div id="aither-constellation" data-self="awcopilot"></div>
+<script src="aither-constellation.js"></script>
 
 <!-- aither-ecosystem:end -->

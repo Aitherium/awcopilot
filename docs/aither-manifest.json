@@ -6,7 +6,6 @@
   "repository": "https://github.com/Aitherium/awcopilot",
   "kind": "tool",
   "status": "public",
-  "license": "LicenseRef-MITNC-1.0",
   "adopt": "Install it and ask an agent about the tab you are on.",
   "pairs_with": [
     "awdk"
@@ -14,12 +13,12 @@
   "includes": [],
   "metrics": {
     "files": {
-      "value": 80,
-      "as_of": "2026-12-25T20:55:00Z"
+      "value": 11,
+      "as_of": "2026-12-14T15:22:17-08:00"
     },
     "tests": {
-      "value": 1,
-      "as_of": "2026-12-25T20:55:00Z"
+      "value": 0,
+      "as_of": "2026-12-14T15:22:17-08:00"
     }
   }
 }
