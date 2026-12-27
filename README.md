@@ -32,7 +32,7 @@ verify, or load the exact extension build that ships.
 
 ## What is in this repository
 
-- `dist/` — the built extension (Manifest V3, `v5.2.2`), matching the Chrome Web Store package. It retains the pinned manifest `key`, so loading `dist/` unpacked yields the deterministic extension ID `hlmfknhcfhjjngckfpacgleffckpmphe` trusted by `awdesk` and the local `awdk` daemon.
+- `dist/` — the built extension (Manifest V3, `v5.2.3`), matching the Chrome Web Store package. It retains the pinned manifest `key`, so loading `dist/` unpacked yields the deterministic extension ID `hlmfknhcfhjjngckfpacgleffckpmphe` trusted by `awdesk` and the local `awdk` daemon.
 - `docs/` — the project page (`https://aitherium.github.io/awcopilot/`) and machine-readable `aither-manifest.json`.
 - `tests/` — repository validation suite checking MV3 manifest integrity, deterministic pinned-key ID, native host contract, and zero owner-infrastructure leaks.
 - `LICENSE` — `MIT + NO CLAUDE License (MITNC-1.0)`.
@@ -78,7 +78,7 @@ All local connections bind strictly to loopback (`127.0.0.1`, never wildcard net
 
 ## Releases & Where the Source Lives
 
-This repository is the public distribution mirror of the extension built from the Aitherium monorepo (`AitherOS/apps/awconnect-next`, built on `awkit`). Automated sync updates `dist/` on `main`, and tagged releases (such as [`v5.2.2`](https://github.com/Aitherium/awcopilot/releases/tag/v5.2.2)) publish verifiable zip archives (`aither-connect-public-v5.2.2.zip`, `aither-connect-unpacked-v5.2.2.zip`) alongside `.sha256` checksums on GitHub Releases. Note that compiled `dist/` assets are generated upstream; report extension runtime bugs via [GitHub Issues](https://github.com/Aitherium/awcopilot/issues).
+This repository is the public distribution mirror of the extension built from the Aitherium monorepo (`AitherOS/apps/awconnect-next`, built on `awkit`). Automated sync updates `dist/` on `main`, and tagged releases (such as [`v5.2.3`](https://github.com/Aitherium/awcopilot/releases/tag/v5.2.3)) publish verifiable zip archives (`aither-connect-public-v5.2.3.zip`, `aither-connect-unpacked-v5.2.3.zip`) alongside `.sha256` checksums on GitHub Releases. Note that compiled `dist/` assets are generated upstream; report extension runtime bugs via [GitHub Issues](https://github.com/Aitherium/awcopilot/issues).
 
 The legacy v3 extension that previously lived under `AitherConnect` is retired.
 
