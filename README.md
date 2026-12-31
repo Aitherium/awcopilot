@@ -10,7 +10,8 @@
 
 <!-- aither-header:end -->
 
-**Install from the [Chrome Web Store](https://chromewebstore.google.com/detail/awcopilot/peeojgjhjficedkncdejbfnacooodbak)** (`peeojgjhjficedkncdejbfnacooodbak`).
+**Install from the Chrome Web Store:
+https://chromewebstore.google.com/detail/awconnect/peeojgjhjficedkncdejbfnacooodbak**
 
 awcopilot (formerly AitherConnect / awconnect) is the [Aitherium](https://aitherium.com) browser extension: chat with
 your workspace agents or your local awdk daemon with the current page as context,
@@ -22,29 +23,18 @@ or run the exact code that ships.
 ## What is in this repository
 
 - `dist/` — the built extension (Manifest V3), exactly what the store package is
-  made from. It keeps the manifest `key`, so loading it unpacked gives the fixed
-  unpacked extension id (`hlmfknhcfhjjngckfpacgleffckpmphe`) that `awdesk` and
-  the local `awdk` daemon trust for an unpacked install.
+  made from. It keeps the manifest `key`, so loading it unpacked gives the same
+  extension id awdesk and the local daemon trust for an unpacked install.
 - `docs/` — the project page and its machine-readable manifest.
-- `tests/` — zero-dependency validation suite (`python3 -m unittest discover -s tests`).
-- `LICENSE` — MIT + NO CLAUDE License (`MITNC-1.0`).
+- `LICENSE`.
 
 ### Load the built extension unpacked (developers)
 
 1. Open `chrome://extensions` (or `edge://extensions`).
 2. Turn on Developer mode.
-3. Click **Load unpacked** and pick the `dist/` folder (derives unpacked id `hlmfknhcfhjjngckfpacgleffckpmphe`).
+3. Click **Load unpacked** and pick the `dist/` folder.
 
 Use the Web Store install for everyday use; an unpacked copy does not update.
-
-### Pair with local `awdk` / `awsh` / `awdesk`
-
-To let awcopilot talk to your local daemon over native messaging (`com.aitherium.awconnect`) and the loopback harness (`127.0.0.1:8362`):
-
-```bash
-adk awconnect native-host --install-manifest
-adk harness ensure
-```
 
 ## Where the source lives
 
@@ -54,11 +44,10 @@ published here by an automated sync. Hand edits made here are overwritten on the
 next sync.
 
 Store packages are built and uploaded to the Chrome Web Store from the same
-monorepo's release lane.
+monorepo's release lane; this mirror only syncs and does not create releases of
+its own.
 
-## License
-
-Licensed under the **MIT + NO CLAUDE License (`MITNC-1.0`, `SPDX-License-Identifier: LicenseRef-MITNC-1.0`)** — a source-available license. See [`LICENSE`](LICENSE) for full terms.
+The v3 extension that used to live here is retired.
 
 <!-- aither-ecosystem:start GENERATED from the ecosystem registry. Edits here are overwritten; change the registry instead. -->
 
