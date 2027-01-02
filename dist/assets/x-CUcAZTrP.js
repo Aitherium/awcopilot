@@ -1,4 +1,4 @@
-import{c as e}from"./trash-2-EApdaRYD.js";/**
+import{c as e}from"./trash-2-hC_bebRW.js";/**
  * @license lucide-react v0.555.0 - ISC
  *
  * This source code is licensed under the ISC license.
