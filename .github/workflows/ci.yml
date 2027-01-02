@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-extension:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@39370e3970a6d050c480ffad7ff0ed4d3fdee5af # v4
+        with:
+          node-version: "22"
+      - name: Validate MV3 manifest, referenced assets, and JS syntax
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const { execFileSync } = require("child_process");
+
+            const manifestPath = path.join("dist", "manifest.json");
+            const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+            if (manifest.manifest_version !== 3) {
+              throw new Error("Expected manifest_version 3, got " + manifest.manifest_version);
+            }
+            if (!manifest.name || !manifest.version) {
+              throw new Error("manifest.json missing name or version");
+            }
+            const required = [];
+            if (manifest.background && manifest.background.service_worker) {
+              required.push(manifest.background.service_worker);
+            }
+            if (manifest.side_panel && manifest.side_panel.default_path) {
+              required.push(manifest.side_panel.default_path);
+            }
+            if (manifest.options_page) required.push(manifest.options_page);
+            if (manifest.icons) required.push(...Object.values(manifest.icons));
+            for (const cs of manifest.content_scripts || []) {
+              for (const js of cs.js || []) required.push(js);
+              for (const css of cs.css || []) required.push(css);
+            }
+            for (const rel of required) {
+              const full = path.join("dist", rel);
+              if (!fs.existsSync(full)) {
+                throw new Error("Referenced extension asset missing: " + full);
+              }
+            }
+            if (!fs.existsSync("LICENSE")) {
+              throw new Error("Root LICENSE missing");
+            }
+            // Syntax-check all shipped JS files under dist/
+            const walk = (dir) => {
+              for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+                const p = path.join(dir, entry.name);
+                if (entry.isDirectory()) walk(p);
+                else if (entry.name.endsWith(".js")) {
+                  execFileSync(process.execPath, ["--check", p], { stdio: "inherit" });
+                }
+              }
+            };
+            walk("dist");
+            console.log("OK: awcopilot MV3 manifest + assets + JS syntax verified (" + manifest.version + ")");
+          '
