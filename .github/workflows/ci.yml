@@ -67,3 +67,39 @@ jobs:
             walk("dist");
             console.log("OK: awcopilot MV3 manifest + assets + JS syntax verified (" + manifest.version + ")");
           '
+
+      - name: Package extension archive and generate SPDX SBOM (Syft)
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          (cd dist && zip -qr ../artifacts/awcopilot-extension.zip .)
+          docker run --rm -v "$PWD:/work:ro" \
+            docker.io/anchore/syft:v1.20.0@sha256:b46e597614ddc78621e560af3fabf9346e35462ea1c886a38b30bcc7ca601a73 \
+            dir:/work/dist -o spdx-json > artifacts/sbom-awcopilot.spdx.json
+
+      - name: Upload extension and SBOM artifacts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: awcopilot-dist-sbom
+          path: artifacts/*
+          retention-days: 90
+
+  attest-extension:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [verify-extension]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - name: Download extension artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: awcopilot-dist-sbom
+          path: artifacts
+
+      - name: Attest extension build provenance (SLSA)
+        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2
+        with:
+          subject-path: artifacts/awcopilot-extension.zip
